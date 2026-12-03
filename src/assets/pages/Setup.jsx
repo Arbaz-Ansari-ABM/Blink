@@ -8,7 +8,7 @@ const setupContent = {
     label: 'ANDROID APP / SETUP GUIDE',
     description: 'Get Blink ready on your Android device. Follow the video below to install the app and set up a gentle rhythm for your screen breaks.',
     video: '/videos/demo1.mp4',
-    name: 'demo1.mp4',
+    name: 'Blink',
     downloadHref: '/Download/blink.apk',
     downloadLabel: 'Download Android app',
   },
