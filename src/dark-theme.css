@@ -7,3 +7,20 @@
 
 :root{--sans:'Work Sans',Arial,sans-serif;--serif:'Source Serif 4',Georgia,serif;--apricot:var(--blue);--coral:var(--lime);--mint:var(--lime);--sage:var(--blue);--cream:var(--bone)}
 .footer-logo-lockup{display:inline-flex;align-items:center;gap:12px;color:var(--bone)}.footer-logo-lockup img{display:block;width:46px;height:46px;object-fit:cover;border-radius:9px;border:1px solid rgba(242,240,232,.18)}.footer-logo-lockup .wordmark{font-size:22px;letter-spacing:-.06em}.footer-brand .footer-logo-lockup{margin-bottom:2px}
+
+/* Timeline width fix — neutralize leftover margin/border from base styles so rhythm items never push past the container width */
+.timeline-item {
+  margin: 0;
+  border-right: none;
+  min-width: 0;
+}
+
+/* Hero instrument — shift slightly up and to the side on desktop for better balance */
+@media (min-width: 901px) {
+  .hero-instrument {
+    align-self: flex-start;
+    margin-top: 50px;
+    margin-left: 50px;
+    transform: translateX(12px);
+  }
+}
