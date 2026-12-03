@@ -43,14 +43,8 @@ export default function Setup({ type }) {
             <Link className="setup-back-link" to="/">Back to Blink <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
-        <section className="setup-video-section" aria-label={`${content.title} video guide`}>
-          <div className="setup-video-grid">
-            <div className="setup-video-frame">
-              <video controls preload="auto" playsInline muted aria-label={`${content.title} video guide`}>
-                <source src={content.video} type="video/mp4" />
-                Your browser does not support embedded videos.
-              </video>
-            </div>
+        {type === 'app' ? (
+          <section className="setup-coming-soon-section" aria-label={`${content.title} coming soon`}>
             <div className="setup-coming-soon-card">
               <div className="play-store-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -64,9 +58,18 @@ export default function Setup({ type }) {
               <p className="coming-soon-text">Play Store app is under development.</p>
               <p className="coming-soon-sub">Stay tuned for the launch.</p>
             </div>
-          </div>
-          <p className="setup-video-caption"><span>VIDEO GUIDE</span><span>{content.name}</span></p>
-        </section>
+          </section>
+        ) : (
+          <section className="setup-video-section" aria-label={`${content.title} video guide`}>
+            <div className="setup-video-frame">
+              <video controls preload="auto" playsInline muted aria-label={`${content.title} video guide`}>
+                <source src={content.video} type="video/mp4" />
+                Your browser does not support embedded videos.
+              </video>
+            </div>
+            <p className="setup-video-caption"><span>VIDEO GUIDE</span><span>{content.name}</span></p>
+          </section>
+        )}
       </main>
     </div>
   );
